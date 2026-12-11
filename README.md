@@ -29,7 +29,7 @@ Most snackbar and toast packages ask a lot for a simple message. Snacky asks for
 - ⚡ **One line, from anywhere.** `SnackyController.instance.showMessage(...)` works from a button, a view model or a repository. No `BuildContext`, no `ScaffoldMessenger`.
 - 🧭 **No Scaffold needed.** Snackies live in the overlay of your navigator, on top of every screen, so any screen can show one.
 - 🍿 **One at a time.** A built-in queue shows snackies one after the other instead of piling them up. Close the active one, or all of them, whenever you like.
-- 🎨 **Three styles built in, yours in one class.** Simple, Gradient and Toast out of the box, with every colour, icon and text style overridable. Extend `SnackyBuilder` for a look of your own, or show any widget with `Snacky.widget`.
+- 🎨 **Seven styles built in, yours in one class.** Simple, Gradient, Toast, shadcn/ui, Material 3, Accent bar and Soft out of the box, light and dark, with every colour, icon and text style overridable. Extend `SnackyBuilder` for a look of your own, or show any widget with `Snacky.widget`.
 - 📐 **At home on every screen.** Full width at the top of a phone, a card in the corner of a desktop: set the width and location per breakpoint once, or place a single snacky anywhere.
 - 🧩 **Built for real apps.** Success, error, warning, info and branded types, a close button, tap actions, action buttons, live progress, snackies that stay until they are closed, swipe to dismiss and a duration that follows the length of the text.
 - 🪶 **No dependencies.** Only the Flutter SDK. Works with `MaterialApp`, `CupertinoApp` and `WidgetsApp`.
@@ -76,18 +76,18 @@ SnackyController.instance.showMessage(
 
 The [Quick Start](https://docs.page/impaktfull/flutter_snacky/quick-start) walks through the rest.
 
-## Three styles built in, yours in one class
+## Seven styles built in, yours in one class
 
 A builder draws every snacky of your app. Pass one of the builders that ship with Snacky to the configurator, tune it, or [write your own](https://docs.page/impaktfull/flutter_snacky/guides/builders):
 
 ```dart
 SnackyConfiguratorWidget(
-  snackyBuilder: const GradientSnackyBuilder(),
+  snackyBuilder: const ShadcnSnackyBuilder(),
   app: MaterialApp(...),
 )
 ```
 
-[![Every snacky type in the Simple, Gradient and Toast builders and in a builder of your own](https://raw.githubusercontent.com/impaktfull/flutter_snacky/main/docs/assets/readme/styles.png)](https://example.snacky.opensource.impaktfull.com/#/styles)
+[![Every snacky type in each built-in builder and in a builder of your own](https://raw.githubusercontent.com/impaktfull/flutter_snacky/main/docs/assets/readme/styles.png)](https://example.snacky.opensource.impaktfull.com/#/styles)
 
 ## Made for real apps
 
@@ -105,7 +105,7 @@ Its source is in [`example/`](https://github.com/impaktfull/flutter_snacky/tree/
 |---|---|
 | [Showing snackies](https://docs.page/impaktfull/flutter_snacky/guides/showing-snackies) | Types, subtitles, durations, close buttons, tap actions, leading, trailing and bottom widgets. |
 | [Custom widgets](https://docs.page/impaktfull/flutter_snacky/guides/custom-widgets) | `Snacky.widget`: any widget, with the same queue, transitions and swipe to dismiss. |
-| [Builders & theming](https://docs.page/impaktfull/flutter_snacky/guides/builders) | The Simple, Gradient and Toast builders, their options, and a builder of your own. |
+| [Builders & theming](https://docs.page/impaktfull/flutter_snacky/guides/builders) | The seven built-in builders, their options, and a builder of your own. |
 | [Layout & responsive](https://docs.page/impaktfull/flutter_snacky/guides/layout) | Width and location per breakpoint, and six locations for a single snacky. |
 | [Queue & controller](https://docs.page/impaktfull/flutter_snacky/guides/controller) | The queue, the active snacky, closing one or all, and more than one controller. |
 | [Navigation](https://docs.page/impaktfull/flutter_snacky/guides/navigation) | Close the snackies when the user navigates with `SnackyNavigationObserver`. |

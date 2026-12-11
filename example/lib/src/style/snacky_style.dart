@@ -33,6 +33,38 @@ enum SnackyStyle {
   app: MaterialApp(...),
 )''',
   ),
+  shadcn(
+    title: 'shadcn/ui',
+    description: 'In the style of the toasts of shadcn/ui (Sonner): a hairline border, a soft shadow and a muted description. Light and dark.',
+    code: '''SnackyConfiguratorWidget(
+  snackyBuilder: const ShadcnSnackyBuilder(),
+  app: MaterialApp(...),
+)''',
+  ),
+  material(
+    title: 'Material 3',
+    description: 'In the style of the Material 3 snackbar: the inverse surface of the ColorScheme of your app, so it follows your Material theme.',
+    code: '''SnackyConfiguratorWidget(
+  snackyBuilder: const MaterialSnackyBuilder(),
+  app: MaterialApp(...),
+)''',
+  ),
+  accentBar(
+    title: 'Accent bar',
+    description: 'In the style of IBM Carbon and Microsoft Fluent: a card with a bar in the colour of its type on its start edge. Light and dark.',
+    code: '''SnackyConfiguratorWidget(
+  snackyBuilder: const AccentBarSnackyBuilder(),
+  app: MaterialApp(...),
+)''',
+  ),
+  soft(
+    title: 'Soft',
+    description: 'In the style of Ant Design and Chakra UI: a background and a border tinted with the colour of its type. Light and dark.',
+    code: '''SnackyConfiguratorWidget(
+  snackyBuilder: const SoftSnackyBuilder(),
+  app: MaterialApp(...),
+)''',
+  ),
   custom(
     title: 'Your own',
     description: 'Extend SnackyBuilder and draw anything. This one follows the theme of the app, in light and dark.',
@@ -78,6 +110,10 @@ SnackyConfiguratorWidget(
       borderRadius: BorderRadius.all(Radius.circular(12)),
     ),
     SnackyStyle.toast => const ToastSnackyBuilder(),
+    SnackyStyle.shadcn => const ShadcnSnackyBuilder(),
+    SnackyStyle.material => const MaterialSnackyBuilder(),
+    SnackyStyle.accentBar => const AccentBarSnackyBuilder(),
+    SnackyStyle.soft => const SoftSnackyBuilder(),
     SnackyStyle.custom => const ShowcaseSnackyBuilder(),
   };
 }

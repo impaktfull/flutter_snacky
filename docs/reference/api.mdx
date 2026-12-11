@@ -120,6 +120,17 @@ All implement `SnackyBuilder`:
   `backgroundColorBuilder`, `iconColorBuilder`, `iconBuilder`, `borderBuilder`,
   `textStyleBuilder` (`GradientSnackyTextType`), `disableInkwell`, `margin`,
   `padding`, `borderRadius`.
+- `ShadcnSnackyBuilder` — shadcn/ui (Sonner) card with a hairline border.
+- `MaterialSnackyBuilder` — Material 3 snackbar on the `inverseSurface` of the
+  theme.
+- `AccentBarSnackyBuilder` — card with a bar in the type colour on its start
+  edge. Also `accentWidth`.
+- `SoftSnackyBuilder` — background and border tinted with the type colour.
+
+  These four share the hooks `brightness`, `backgroundColorBuilder`,
+  `iconColorBuilder`, `iconBuilder`, `textStyleBuilder` (`SnackyTextType`),
+  `closeIconBuilder`, `disableInkwell`, `margin`, `padding` and
+  `borderRadius`; all but `MaterialSnackyBuilder` also take `borderBuilder`.
 
 Write a custom one by extending `SnackyBuilder` and implementing
 `build(context, layoutConfig, cancelableSnacky, snackyController)`. Wrap your
