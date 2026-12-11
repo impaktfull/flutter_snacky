@@ -171,4 +171,120 @@ void main() {
     );
     await closeAll(tester);
   });
+
+  group('spacing follows the design', () {
+    Rect cardOf(WidgetTester tester, String title) => tester.getRect(
+          find
+              .ancestor(of: find.text(title), matching: find.byType(Container))
+              .evaluate()
+              .where(
+                (element) =>
+                    (element.widget as Container).decoration is BoxDecoration,
+              )
+              .map((element) => find.byWidget(element.widget))
+              .first,
+        );
+
+    Future<(Rect, Rect)> measure(
+      WidgetTester tester,
+      SnackyBuilder builder,
+      Snacky snacky,
+    ) async {
+      await pumpApp(tester, builder);
+      await show(tester, snacky);
+      final result = (
+        cardOf(tester, snacky.title),
+        tester.getRect(find.text(snacky.title)),
+      );
+      await closeAll(tester);
+      return result;
+    }
+
+    testWidgets('shadcn/ui: Sonner', (tester) async {
+      final (card, title) = await measure(
+        tester,
+        const ShadcnSnackyBuilder(),
+        const Snacky(title: 'Saved', openUntillClosed: true),
+      );
+      // 1 px border, 16 px padding, 13 px at a line height of 1.5.
+      // Text lines are rounded to whole pixels.
+      expect(card.height, closeTo(2 + 16 + 19.5 + 16, 0.5));
+      // The icon is pulled 3 px into the padding: 16 - 3 + 16 + 4 + 6.
+      expect(title.left - card.left, 1 + 39);
+    });
+
+    testWidgets('Material 3: 48 px for one line, 68 px for two',
+        (tester) async {
+      final (oneLine, title) = await measure(
+        tester,
+        const MaterialSnackyBuilder(iconBuilder: _noIcon),
+        const Snacky(title: 'Saved', openUntillClosed: true),
+      );
+      expect(oneLine.height, 48);
+      expect(title.left - oneLine.left, 16);
+      final (twoLines, _) = await measure(
+        tester,
+        const MaterialSnackyBuilder(),
+        const Snacky(
+          title: 'Saved',
+          subtitle: 'In your drafts',
+          openUntillClosed: true,
+        ),
+      );
+      expect(twoLines.height, 68);
+      final (closable, _) = await measure(
+        tester,
+        const MaterialSnackyBuilder(),
+        const Snacky(
+          title: 'Saved',
+          canBeClosed: true,
+          openUntillClosed: true,
+        ),
+      );
+      expect(closable.height, 48);
+    });
+
+    testWidgets('Accent bar: Carbon toast notification', (tester) async {
+      final (card, title) = await measure(
+        tester,
+        const AccentBarSnackyBuilder(),
+        const Snacky(
+          title: 'Saved',
+          subtitle: 'In your drafts',
+          openUntillClosed: true,
+        ),
+      );
+      // 16 px above and below two lines of 14/18, in a 1 px border.
+      expect(card.height, 2 + 16 + 18 + 18 + 16);
+      // 3 px bar + 13 px padding, a 20 px icon and a 16 px gap.
+      expect(title.left - card.left, 1 + 3 + 13 + 20 + 16);
+      expect(title.top - card.top, 1 + 16);
+    });
+
+    testWidgets('Soft: Ant Design alert, with and without a description',
+        (tester) async {
+      final (compact, compactTitle) = await measure(
+        tester,
+        const SoftSnackyBuilder(),
+        const Snacky(title: 'Saved', openUntillClosed: true),
+      );
+      // The 40 px of an Ant Design alert: 8 px, a line of 22 px, 8 px.
+      expect(compact.height, 40);
+      expect(compactTitle.left - compact.left, 1 + 12 + 14 + 8);
+      final (full, fullTitle) = await measure(
+        tester,
+        const SoftSnackyBuilder(),
+        const Snacky(
+          title: 'Saved',
+          subtitle: 'In your drafts',
+          openUntillClosed: true,
+        ),
+      );
+      expect(full.height, closeTo(2 + 20 + 16 * 22 / 14 + 8 + 22 + 20, 0.5));
+      expect(fullTitle.left - full.left, 1 + 24 + 24 + 12);
+      expect(fullTitle.top - full.top, 1 + 20);
+    });
+  });
 }
+
+IconData? _noIcon(Snacky snacky) => null;

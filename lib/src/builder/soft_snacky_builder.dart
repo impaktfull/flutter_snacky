@@ -18,7 +18,10 @@ import 'package:snacky/src/widget/base_snacky_widget.dart';
 class SoftSnackyBuilder extends SnackyBuilder {
   final BorderRadius borderRadius;
   final EdgeInsetsGeometry margin;
-  final EdgeInsetsGeometry padding;
+
+  /// Defaults to the padding of the Ant Design alert: 20 by 24 with a
+  /// subtitle, 8 by 12 without.
+  final EdgeInsetsGeometry? padding;
 
   /// Light or dark. Defaults to the brightness of the Material theme.
   final Brightness? brightness;
@@ -42,8 +45,8 @@ class SoftSnackyBuilder extends SnackyBuilder {
     this.disableInkwell = false,
     this.borderBuilder,
     this.margin = const EdgeInsets.all(16),
-    this.padding = const EdgeInsets.all(14),
-    this.borderRadius = const BorderRadius.all(Radius.circular(12)),
+    this.padding,
+    this.borderRadius = const BorderRadius.all(Radius.circular(8)),
   });
 
   @override
@@ -70,6 +73,7 @@ class SoftSnackyBuilder extends SnackyBuilder {
   Widget _build(BuildContext context, CancelableSnacky cancelableSnacky) {
     final snacky = cancelableSnacky.snacky;
     final palette = SnackyPalette.of(context, brightness);
+    final textDirection = Directionality.of(context);
     final color =
         iconColorBuilder?.call(snacky) ?? palette.typeColor(snacky.type);
     final icon = iconBuilder != null
@@ -80,6 +84,27 @@ class SoftSnackyBuilder extends SnackyBuilder {
           color.withAlpha(palette.isDark ? 0x2E : 0x1A),
           palette.surface,
         );
+    // The spacing of the Ant Design alert. With a subtitle: 20/24 px padding,
+    // a 24 px icon with a 12 px gap at the top, a 16 px title and 8 px to the
+    // subtitle. Without: 8/12 px padding, a 14 px icon with an 8 px gap.
+    final hasSubtitle = snacky.subtitle != null;
+    final padding = (this.padding ??
+            (hasSubtitle
+                ? const EdgeInsets.symmetric(vertical: 20, horizontal: 24)
+                : const EdgeInsets.symmetric(vertical: 8, horizontal: 12)))
+        .resolve(textDirection);
+    final titleStyle = _textStyle(
+      snacky,
+      SnackyTextType.title,
+      TextStyle(
+        color: palette.foreground,
+        fontSize: hasSubtitle ? 16 : 14,
+        height: 22 / 14,
+        fontWeight: FontWeight.w600,
+      ),
+    );
+    final titleLineHeight =
+        (titleStyle.fontSize ?? 14) * (titleStyle.height ?? 22 / 14);
     return Container(
       decoration: BoxDecoration(
         color: background,
@@ -90,27 +115,36 @@ class SoftSnackyBuilder extends SnackyBuilder {
       child: SnackyContentRow(
         cancelableSnacky: cancelableSnacky,
         padding: padding,
+        leadingGap: hasSubtitle ? 12 : 8,
+        textGap: 8,
+        crossAxisAlignment:
+            hasSubtitle ? CrossAxisAlignment.start : CrossAxisAlignment.center,
         disableInkWell: disableInkwell,
-        leading: icon == null ? null : Icon(icon, size: 22, color: color),
-        titleStyle: _textStyle(
-          snacky,
-          SnackyTextType.title,
-          TextStyle(
-            color: palette.foreground,
-            fontSize: 14,
-            fontWeight: FontWeight.w600,
-          ),
-        ),
+        leading: icon == null
+            ? null
+            : Icon(icon, size: hasSubtitle ? 24 : 14, color: color),
+        titleStyle: titleStyle,
         subtitleStyle: _textStyle(
           snacky,
           SnackyTextType.subtitle,
           TextStyle(
-            color: palette.foreground.withAlpha(0xB3),
-            fontSize: 13,
+            color: palette.foreground.withAlpha(0xD9),
+            fontSize: 14,
+            height: 22 / 14,
           ),
         ),
-        closeIcon: closeIconBuilder?.call(snacky) ?? Icons.close,
-        iconColor: palette.foreground.withAlpha(0xB3),
+        closeButtonStyle: SnackyCloseButtonStyle(
+          icon: closeIconBuilder?.call(snacky) ?? Icons.close,
+          iconSize: 12,
+          size: Size(16, titleLineHeight),
+          color: palette.foreground.withAlpha(0x73),
+          gap: 8,
+          padding: EdgeInsets.only(
+            top: hasSubtitle ? padding.top : 0,
+            left: textDirection == TextDirection.ltr ? 0 : padding.left,
+            right: textDirection == TextDirection.ltr ? padding.right : 0,
+          ),
+        ),
       ),
     );
   }

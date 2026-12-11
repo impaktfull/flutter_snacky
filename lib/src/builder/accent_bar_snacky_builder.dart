@@ -45,9 +45,9 @@ class AccentBarSnackyBuilder extends SnackyBuilder {
     this.closeIconBuilder,
     this.disableInkwell = false,
     this.borderBuilder,
-    this.accentWidth = 4,
+    this.accentWidth = 3,
     this.margin = const EdgeInsets.all(16),
-    this.padding = const EdgeInsets.all(14),
+    this.padding = const EdgeInsetsDirectional.fromSTEB(13, 16, 16, 16),
     this.borderRadius = const BorderRadius.all(Radius.circular(8)),
   });
 
@@ -80,6 +80,9 @@ class AccentBarSnackyBuilder extends SnackyBuilder {
     final icon = iconBuilder != null
         ? iconBuilder!(snacky)
         : SnackyPalette.outlinedIcon(snacky.type);
+    // The spacing of the Carbon toast notification: a 3 px bar and 13 px
+    // padding (16 px together), 16 px around the texts of 14/18, a 20 px icon
+    // with a 16 px gap, and a 48 px close button flush in the top end corner.
     return Container(
       decoration: BoxDecoration(
         color: backgroundColorBuilder?.call(snacky) ?? palette.surface,
@@ -88,9 +91,11 @@ class AccentBarSnackyBuilder extends SnackyBuilder {
         borderRadius: borderRadius,
         boxShadow: [
           BoxShadow(
-            color: palette.shadow,
+            color: palette.isDark
+                ? const Color(0x66000000)
+                : const Color(0x33000000),
             offset: const Offset(0, 2),
-            blurRadius: 8,
+            blurRadius: 6,
           ),
         ],
       ),
@@ -105,25 +110,39 @@ class AccentBarSnackyBuilder extends SnackyBuilder {
                 child: SnackyContentRow(
                   cancelableSnacky: cancelableSnacky,
                   padding: padding,
+                  leadingGap: 16,
+                  textGap: 0,
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   disableInkWell: disableInkwell,
                   leading:
-                      icon == null ? null : Icon(icon, size: 22, color: color),
+                      icon == null ? null : Icon(icon, size: 20, color: color),
                   titleStyle: _textStyle(
                     snacky,
                     SnackyTextType.title,
                     TextStyle(
                       color: palette.foreground,
                       fontSize: 14,
+                      height: 18 / 14,
                       fontWeight: FontWeight.w600,
                     ),
                   ),
                   subtitleStyle: _textStyle(
                     snacky,
                     SnackyTextType.subtitle,
-                    TextStyle(color: palette.mutedForeground, fontSize: 13),
+                    TextStyle(
+                      color: palette.foreground,
+                      fontSize: 14,
+                      height: 18 / 14,
+                    ),
                   ),
-                  closeIcon: closeIconBuilder?.call(snacky) ?? Icons.close,
-                  iconColor: palette.mutedForeground,
+                  closeButtonStyle: SnackyCloseButtonStyle(
+                    icon: closeIconBuilder?.call(snacky) ?? Icons.close,
+                    iconSize: 16,
+                    size: const Size.square(48),
+                    color: palette.foreground,
+                    gap: 16,
+                    padding: EdgeInsets.zero,
+                  ),
                 ),
               ),
             ],

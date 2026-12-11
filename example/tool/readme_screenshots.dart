@@ -113,7 +113,7 @@ void main() {
   for (final dark in [false, true]) {
     testWidgets('styles${dark ? ' dark' : ''}', (tester) async {
       if (dir.isEmpty) fail('Pass --dart-define=SHOT_DIR=<dir>');
-      const size = Size(1680, 2000);
+      const size = Size(1680, 2100);
       await _pump(
         tester,
         size,

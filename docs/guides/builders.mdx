@@ -126,7 +126,7 @@ SnackyConfiguratorWidget(
 
 In the style of the notifications of IBM Carbon and Microsoft Fluent: a card
 with a bar in the colour of its type on its start edge. `accentWidth` sets the
-width of the bar.
+width of the bar: 3 px by default, like Carbon.
 
 ```dart
 SnackyConfiguratorWidget(
@@ -138,7 +138,9 @@ SnackyConfiguratorWidget(
 ### SoftSnackyBuilder
 
 In the style of the alerts of Ant Design and Chakra UI: a background and a
-border tinted with the colour of its type.
+border tinted with the colour of its type. Like an Ant Design alert, a snacky
+with a subtitle gets more room (20 by 24 px padding and a 24 px icon) than one
+without (8 by 12 px and a 14 px icon), unless you give it a `padding`.
 
 ```dart
 SnackyConfiguratorWidget(
@@ -159,6 +161,10 @@ These four share their options: `brightness`, `backgroundColorBuilder`,
 `padding` and `borderRadius`. The shadcn/ui, Accent bar and Soft builders also
 take a `borderBuilder`. Like the simple builder, they render the leading,
 trailing and bottom widgets and the close button of a snacky.
+
+Their spacing, font sizes and line heights follow the design they are named
+after, from its source: Sonner's `styles.css`, Flutter's Material 3 `SnackBar`,
+Carbon's toast notification and Ant Design's alert.
 </Info>
 
 ## Type colors & icons

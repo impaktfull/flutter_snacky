@@ -80,21 +80,20 @@ class MaterialSnackyBuilder extends SnackyBuilder {
     final icon = iconBuilder != null
         ? iconBuilder!(snacky)
         : SnackyPalette.filledIcon(snacky.type);
+    // The spacing of the Material 3 snackbar: 14 px above and below lines of
+    // 14/20 (48 px for one line, 68 px for two), 16 px at the start and a
+    // 48 px close button at the end.
     return Container(
       decoration: BoxDecoration(
         color: background,
         borderRadius: borderRadius,
-        boxShadow: const [
-          BoxShadow(
-            color: Color(0x33000000),
-            offset: Offset(0, 3),
-            blurRadius: 6,
-          ),
-        ],
+        boxShadow: kElevationToShadow[6],
       ),
       child: SnackyContentRow(
         cancelableSnacky: cancelableSnacky,
         padding: padding,
+        leadingGap: 12,
+        textGap: 0,
         disableInkWell: disableInkwell,
         leading: icon == null
             ? null
@@ -110,17 +109,27 @@ class MaterialSnackyBuilder extends SnackyBuilder {
           TextStyle(
             color: foreground,
             fontSize: 14,
+            height: 20 / 14,
             fontWeight: FontWeight.w500,
           ),
         ),
         subtitleStyle: _textStyle(
           snacky,
           SnackyTextType.subtitle,
-          TextStyle(color: foreground.withAlpha(0xCC), fontSize: 14),
+          TextStyle(
+            color: foreground.withAlpha(0xCC),
+            fontSize: 14,
+            height: 20 / 14,
+          ),
         ),
-        closeIcon: closeIconBuilder?.call(snacky) ?? Icons.close,
-        iconColor: foreground,
-        actionIconSize: 20,
+        closeButtonStyle: SnackyCloseButtonStyle(
+          icon: closeIconBuilder?.call(snacky) ?? Icons.close,
+          iconSize: 24,
+          size: const Size.square(48),
+          color: foreground,
+          gap: 0,
+          padding: const EdgeInsets.symmetric(horizontal: 16 / 12),
+        ),
       ),
     );
   }

@@ -70,9 +70,13 @@ class ShadcnSnackyBuilder extends SnackyBuilder {
   Widget _build(BuildContext context, CancelableSnacky cancelableSnacky) {
     final snacky = cancelableSnacky.snacky;
     final palette = SnackyPalette.of(context, brightness);
+    final textDirection = Directionality.of(context);
+    final padding = this.padding.resolve(textDirection);
     final icon = iconBuilder != null
         ? iconBuilder!(snacky)
         : SnackyPalette.filledIcon(snacky.type);
+    // The spacing of Sonner: a 16 px icon pulled 3 px into the padding, 4 px
+    // margin and a 6 px gap to the texts, and a 2 px gap between them.
     return Container(
       decoration: BoxDecoration(
         color: backgroundColorBuilder?.call(snacky) ?? palette.surface,
@@ -90,32 +94,55 @@ class ShadcnSnackyBuilder extends SnackyBuilder {
       child: SnackyContentRow(
         cancelableSnacky: cancelableSnacky,
         padding: padding,
+        leadingGap: 7,
+        textGap: 2,
         disableInkWell: disableInkwell,
         leading: icon == null
             ? null
-            : Icon(
-                icon,
-                size: 20,
-                color: iconColorBuilder?.call(snacky) ??
-                    palette.typeColor(snacky.type),
+            : Transform.translate(
+                offset: Offset(textDirection == TextDirection.ltr ? -3 : 3, 0),
+                child: Icon(
+                  icon,
+                  size: 16,
+                  color: iconColorBuilder?.call(snacky) ??
+                      palette.typeColor(snacky.type),
+                ),
               ),
         titleStyle: _textStyle(
           snacky,
           SnackyTextType.title,
           TextStyle(
             color: palette.foreground,
-            fontSize: 14,
-            fontWeight: FontWeight.w600,
+            fontSize: 13,
+            height: 1.5,
+            fontWeight: FontWeight.w500,
           ),
         ),
         subtitleStyle: _textStyle(
           snacky,
           SnackyTextType.subtitle,
-          TextStyle(color: palette.mutedForeground, fontSize: 13),
+          TextStyle(
+            color: palette.mutedForeground,
+            fontSize: 13,
+            height: 1.4,
+          ),
         ),
-        closeIcon: closeIconBuilder?.call(snacky) ?? Icons.close,
-        iconColor: palette.mutedForeground,
-        actionIconSize: 16,
+        closeButtonStyle: SnackyCloseButtonStyle(
+          icon: closeIconBuilder?.call(snacky) ?? Icons.close,
+          iconSize: 12,
+          size: const Size.square(20),
+          color: palette.foreground,
+          gap: 6,
+          padding: EdgeInsets.only(
+            left: textDirection == TextDirection.ltr ? 0 : padding.left,
+            right: textDirection == TextDirection.ltr ? padding.right : 0,
+          ),
+          decoration: BoxDecoration(
+            color: palette.surface,
+            shape: BoxShape.circle,
+            border: Border.all(color: palette.border),
+          ),
+        ),
       ),
     );
   }
