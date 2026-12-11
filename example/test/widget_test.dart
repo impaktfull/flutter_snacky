@@ -1,30 +1,48 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:snacky/snacky.dart';
+import 'package:snacky_example/src/app.dart';
+import 'package:snacky_example/src/shell/app_section.dart';
 
-import 'package:snacky_example/main.dart';
+Finder _text(String text) =>
+    find.byWidgetPredicate((widget) => widget is Text && widget.data == text);
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
+  for (final size in const [Size(390, 844), Size(1440, 900)]) {
+    group('${size.width.round()} x ${size.height.round()}', () {
+      for (final section in AppSection.values) {
+        testWidgets('${section.title} renders', (tester) async {
+          tester.view.physicalSize = size;
+          tester.view.devicePixelRatio = 1;
+          addTearDown(tester.view.reset);
+          await tester.pumpWidget(
+            SnackyShowcaseApp(initialRoute: section.route),
+          );
+          await tester.pumpAndSettle();
+          expect(tester.takeException(), isNull);
+        });
+      }
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+      testWidgets('the playground shows a snacky', (tester) async {
+        tester.view.physicalSize = size;
+        tester.view.devicePixelRatio = 1;
+        addTearDown(tester.view.reset);
+        await tester.pumpWidget(const SnackyShowcaseApp(initialRoute: '/'));
+        await tester.pumpAndSettle();
+        // The preview.
+        expect(_text('Changes saved'), findsOneWidget);
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
+        await tester.tap(find.text('Show snacky'));
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 300));
+        expect(_text('Changes saved'), findsNWidgets(2));
+        expect(SnackyController.instance.activeSnacky.value, isNotNull);
 
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
-  });
+        // Let the snacky close.
+        await tester.pump(const Duration(seconds: 10));
+        await tester.pumpAndSettle();
+        expect(_text('Changes saved'), findsOneWidget);
+      });
+    });
+  }
 }
