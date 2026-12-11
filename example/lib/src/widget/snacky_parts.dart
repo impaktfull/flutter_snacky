@@ -40,8 +40,11 @@ class SnackyProgressBar extends StatelessWidget {
           height: 4,
           color: color.withValues(alpha: 0.18),
           alignment: AlignmentDirectional.centerStart,
+          // A height factor too: without one the fill gets a loose height
+          // and, without a child, collapses to 0 px.
           child: FractionallySizedBox(
             widthFactor: value.clamp(0, 1),
+            heightFactor: 1,
             child: ColoredBox(color: color),
           ),
         ),
