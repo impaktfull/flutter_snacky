@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.10.0](https://github.com/impaktfull/flutter_snacky/compare/v0.9.0...v0.10.0) (2026-12-11)
+
+
+### Features
+
+* add the shadcn/ui, Material 3, Accent bar and Soft builders ([#20](https://github.com/impaktfull/flutter_snacky/issues/20)) ([20a5800](https://github.com/impaktfull/flutter_snacky/commit/20a5800c7ed9ebdea84489b71f84e8bd2715a7ae))
+
+
+### Bug Fixes
+
+* publish to pub.dev again by excluding the docs directory from the package ([#17](https://github.com/impaktfull/flutter_snacky/issues/17)) ([a039877](https://github.com/impaktfull/flutter_snacky/commit/a0398776588db0b00644c091e83c237212e5c31e))
+
 ## [0.9.0](https://github.com/impaktfull/flutter_snacky/compare/v0.8.0...v0.9.0) (2026-09-22)
 
 
