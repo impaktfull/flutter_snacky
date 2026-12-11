@@ -3,6 +3,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:snacky/snacky.dart';
 import 'package:snacky_example/src/app.dart';
 import 'package:snacky_example/src/shell/app_section.dart';
+import 'package:snacky_example/src/screen/demos_screen.dart';
+import 'package:snacky_example/src/widget/snacky_parts.dart';
 
 Finder _text(String text) =>
     find.byWidgetPredicate((widget) => widget is Text && widget.data == text);
@@ -45,4 +47,43 @@ void main() {
       });
     });
   }
+
+  testWidgets('the upload snacky fills its progress bar', (tester) async {
+    tester.view.physicalSize = const Size(1440, 900);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(const SnackyShowcaseApp(initialRoute: '/demos'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Upload 12 photos'));
+    for (var i = 0; i < 20; i++) {
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+    final track = tester.getSize(find.byType(SnackyProgressBar));
+    final fill = tester.getSize(
+      find.descendant(
+        of: find.byType(FractionallySizedBox),
+        matching: find.byType(ColoredBox),
+      ),
+    );
+    expect(fill.height, 4);
+    expect(fill.width, greaterThan(0));
+    expect(fill.width, lessThan(track.width));
+    // Let the upload finish and its snackies close.
+    await tester.pump(const Duration(seconds: 5));
+    SnackyController.instance.cancelAll();
+    await tester.pump(const Duration(seconds: 30));
+  });
+
+  testWidgets('a widget snacky is as high as its content', (tester) async {
+    tester.view.physicalSize = const Size(1440, 900);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(const SnackyShowcaseApp(initialRoute: '/demos'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Receive a message'));
+    await tester.pumpAndSettle();
+    expect(tester.getSize(find.byType(MessageSnacky)).height, lessThan(120));
+    SnackyController.instance.cancelAll();
+    await tester.pump(const Duration(seconds: 30));
+  });
 }

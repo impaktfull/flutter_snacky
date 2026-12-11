@@ -401,9 +401,9 @@ class MessageSnacky extends StatelessWidget {
           ),
         ],
       ),
-      child: ImpaktfullUiAutoLayout.horizontal(
-        spacing: 12,
-        crossAxisAlignment: CrossAxisAlignment.center,
+      // Row and Column sized to their content: a snacky may take the whole
+      // screen, an ImpaktfullUiAutoLayout fills its main axis.
+      child: Row(
         children: [
           Container(
             width: 40,
@@ -420,9 +420,11 @@ class MessageSnacky extends StatelessWidget {
               ),
             ),
           ),
+          const SizedBox(width: 12),
           Expanded(
-            child: ImpaktfullUiAutoLayout.vertical(
-              spacing: 2,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
                   'Ada Lovelace',
@@ -430,6 +432,7 @@ class MessageSnacky extends StatelessWidget {
                     fontWeight: FontWeight.w600,
                   ),
                 ),
+                const SizedBox(height: 2),
                 Text(
                   'Are we still on for lunch? 🥪',
                   style: theme.textStyles.onCard.text.small.copyWith(
@@ -439,6 +442,7 @@ class MessageSnacky extends StatelessWidget {
               ],
             ),
           ),
+          const SizedBox(width: 12),
           ImpaktfullUiButton(
             type: ImpaktfullUiButtonType.primary,
             size: ImpaktfullUiButtonSize.extraSmall,
