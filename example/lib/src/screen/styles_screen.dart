@@ -16,7 +16,7 @@ class StylesScreen extends StatelessWidget {
     return ListenableBuilder(
       listenable: ShowcaseSettings.instance,
       builder: (context, _) => ShowcasePage(
-        title: 'Three styles built in, yours in one class',
+        title: 'Seven styles built in, yours in one class',
         subtitle: 'A builder draws every snacky of the app. Pick one of the builders that ship with snacky, tune its colours, icons and text styles, or write your own.',
         children: [
           ShowcaseGrid(

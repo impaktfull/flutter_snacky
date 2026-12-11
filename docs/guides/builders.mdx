@@ -95,6 +95,72 @@ SnackyConfiguratorWidget(
 );
 ```
 
+### ShadcnSnackyBuilder
+
+In the style of the toasts of [shadcn/ui](https://ui.shadcn.com) (Sonner): a
+card with a hairline border, a soft shadow, a small icon in the colour of its
+type and a muted description. It follows the brightness of your Material theme,
+or the `brightness` you give it:
+
+```dart
+SnackyConfiguratorWidget(
+  snackyBuilder: const ShadcnSnackyBuilder(),
+  app: MaterialApp(/* ... */),
+);
+```
+
+### MaterialSnackyBuilder
+
+In the style of the [Material 3 snackbar](https://m3.material.io/components/snackbar):
+the `inverseSurface` and `onInverseSurface` of the `ColorScheme` of your app, so
+it follows your Material theme, light and dark.
+
+```dart
+SnackyConfiguratorWidget(
+  snackyBuilder: const MaterialSnackyBuilder(),
+  app: MaterialApp(theme: ThemeData(colorSchemeSeed: Colors.indigo)),
+);
+```
+
+### AccentBarSnackyBuilder
+
+In the style of the notifications of IBM Carbon and Microsoft Fluent: a card
+with a bar in the colour of its type on its start edge. `accentWidth` sets the
+width of the bar.
+
+```dart
+SnackyConfiguratorWidget(
+  snackyBuilder: const AccentBarSnackyBuilder(accentWidth: 6),
+  app: MaterialApp(/* ... */),
+);
+```
+
+### SoftSnackyBuilder
+
+In the style of the alerts of Ant Design and Chakra UI: a background and a
+border tinted with the colour of its type.
+
+```dart
+SnackyConfiguratorWidget(
+  snackyBuilder: SoftSnackyBuilder(
+    brightness: Brightness.light,
+    textStyleBuilder: (snacky, textType) => textType == SnackyTextType.title
+        ? const TextStyle(fontWeight: FontWeight.w700)
+        : const TextStyle(),
+  ),
+  app: MaterialApp(/* ... */),
+);
+```
+
+<Info>
+These four share their options: `brightness`, `backgroundColorBuilder`,
+`iconColorBuilder`, `iconBuilder` (return `null` for no icon), `textStyleBuilder`
+(with `SnackyTextType`), `closeIconBuilder`, `disableInkwell`, `margin`,
+`padding` and `borderRadius`. The shadcn/ui, Accent bar and Soft builders also
+take a `borderBuilder`. Like the simple builder, they render the leading,
+trailing and bottom widgets and the close button of a snacky.
+</Info>
+
 ## Type colors & icons
 
 When you don't override `iconColorBuilder`/`iconBuilder`, the built-in builders
@@ -186,8 +252,8 @@ class MySnackyBuilder extends SnackyBuilder {
 }
 ```
 
-This is exactly how `SimpleSnackyBuilder`, `ToastSnackyBuilder`, and
-`GradientSnackyBuilder` are implemented — they pass their card/pill UI as the
+This is exactly how every built-in builder, such as `SimpleSnackyBuilder`,
+`ToastSnackyBuilder` and `ShadcnSnackyBuilder`, is implemented — they pass their card/pill UI as the
 `customBuilder` and let `BaseSnackyWidget` do the heavy lifting.
 
 ### What `BaseSnackyWidget` handles for you

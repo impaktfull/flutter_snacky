@@ -109,11 +109,11 @@ void main() {
     );
   }
 
-  // README: "Three styles built in, yours in one class".
+  // README: "Seven styles built in, yours in one class".
   for (final dark in [false, true]) {
     testWidgets('styles${dark ? ' dark' : ''}', (tester) async {
       if (dir.isEmpty) fail('Pass --dart-define=SHOT_DIR=<dir>');
-      const size = Size(1280, 1400);
+      const size = Size(1680, 2000);
       await _pump(
         tester,
         size,
@@ -131,7 +131,7 @@ void main() {
               child: Padding(
                 padding: const EdgeInsets.all(40),
                 child: ShowcaseGrid(
-                  minChildWidth: 520,
+                  minChildWidth: 480,
                   spacing: 32,
                   children: [
                     for (final style in SnackyStyle.values) ...[
