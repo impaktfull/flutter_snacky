@@ -1,24 +1,29 @@
 name: snacky_example
-description: "A new Flutter project."
+description: "The showcase of snacky: every style, option and use case of the package."
 publish_to: "none"
 version: 1.0.0+1
 
 environment:
-  sdk: ">=3.2.0 <4.0.0"
+  sdk: ">=3.13.0 <4.0.0"
 
 dependencies:
   flutter:
     sdk: flutter
   snacky:
     path: ../
-  impaktfull_ui: ^0.79.0
+  impaktfull_ui: ^0.80.1
+  material_ui: ^1.11.0
+  phosphoricons_flutter: ^1.0.0
+  url_launcher: ^6.3.2
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
-  flutter_lints: ^2.0.0
+  flutter_lints: ^6.0.0
   flutter_launcher_icons: ^0.14.1
 
+# impaktfull_ui depends on snacky ^0.8.0: the example always runs the snacky of
+# this repository.
 dependency_overrides:
   snacky:
     path: ../
@@ -26,5 +31,22 @@ dependency_overrides:
 flutter:
   uses-material-design: true
   assets:
-    - ../assets/icons/
-    - ../assets/logo.png
+    - assets/images/
+  fonts:
+    # Geist and Geist Mono (SIL Open Font License, see assets/fonts/geist/OFL.txt).
+    - family: Geist
+      fonts:
+        - asset: assets/fonts/geist/geist_light.ttf
+          weight: 300
+        - asset: assets/fonts/geist/geist_regular.ttf
+        - asset: assets/fonts/geist/geist_medium.ttf
+          weight: 500
+        - asset: assets/fonts/geist/geist_semibold.ttf
+          weight: 600
+        - asset: assets/fonts/geist/geist_bold.ttf
+          weight: 700
+    - family: GeistMono
+      fonts:
+        - asset: assets/fonts/geistmono/geistmono_regular.ttf
+        - asset: assets/fonts/geistmono/geistmono_medium.ttf
+          weight: 500
